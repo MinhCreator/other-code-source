@@ -1,0 +1,22 @@
+A) Π Fname,Lname(σ Hours > 10 (EMPLOYEE ⋈ SSN=ESSN WORKS_ON) ⋈ Pno=Pnumber PROJECT)
+
+B) Π Fname(EMPLOYEE ⋈ SSN=ESSN ∧ Fname=Dependent_name DEPENDENT)
+
+C) Π Fname,Lname(σ Fname='Franklin' ∧ Lname='Wong'(EMPLOYEE) ⋈ SUPERSSN=SSN EMPLOYEE)
+
+D)γ Pname;SUM(Hours)(PROJECT ⋈ Pnumber=Pno WORKON)
+
+E)Π Fname,Lname(PROJECT ⋈ Pnumber=Pno(WORK_ON ⋈ ESSN=SSN EMPLOYEE))
+
+F)Π Fname,Lname(EMPLOYEE)-Π Fname,Lname(EMPLOYEE ⋈ ESSN=SSN WORK_ON)
+
+G)γ Dname;AVG(Salary)(DEPARTMENT ⋈ Dnumber=Dno EMPLOYEE)
+
+H)γ;AVG(Salary)(σ sex="F"(EMPLOYEE))
+
+I)Π Fname,Lname, ADDRESS(σ PLOCATION="Houston"(PROJECT)) - Π Fname,Lname, ADDRESS(σ Dlocation='Houston'(DEPT_LOCATION)) [ BỊ SAI]
+
+I) Π Fname,Lname, ADDRESS((EMPLOYEE ⋈ ESSN=SSN WORKON ⋈ Pno=Pnumber σ Plocation='Houston'(PROJECT)) - 
+	Π Fname,Lname, ADDRESS((EMPLOYEE ⋈ Dno=Dnumber σ Dlocation='Houston' (DEPT_LOCATIONS))
+
+J)Π Lname((EMPLOYEE ⋈ SSN=MGR_SSN DEPARTMENT)-(EMPLOYEE ⋈ SSN=MGRSSN DEPARTMENT ⋈ SSN=ESSN DEPARTMENT)
